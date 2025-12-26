@@ -1,0 +1,33 @@
+[gd_scene load_steps=2 format=3 uid="uid://dyjheh1c2f722"]
+
+[ext_resource type="Script" uid="uid://bbjd0xmfuiyop" path="res://addons/code_sender/code_sender.gd" id="1_3bx8v"]
+
+[node name="CodeSender" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+
+[node name="Control" type="Control" parent="."]
+custom_minimum_size = Vector2(600, 600)
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_3bx8v")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control"]
+custom_minimum_size = Vector2(600, 600)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(0.993911, 1)
+script = ExtResource("1_3bx8v")
+
+[node name="Button" type="Button" parent="Control/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Control/VBoxContainer"]
+layout_mode = 2
+
+[node name="HTTPRequest" type="HTTPRequest" parent="Control"]
+
+[connection signal="pressed" from="Control/VBoxContainer/Button" to="Control" method="_on_button_pressed"]
+[connection signal="request_completed" from="Control/HTTPRequest" to="Control" method="_on_http_request_request_completed"]
